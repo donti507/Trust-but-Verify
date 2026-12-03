@@ -149,7 +149,7 @@ NLAM|Amsterdam, Netherlands|Amsterdam
 NLRO|Rotterdam, Netherlands|Rotterdam
 NOOS|Oslo, Norway|Oslo
 NPKA|Kathmandu, Nepal|Kathmandu
-NYFD|New York Fed Business Day (as defined in 2006 ISDA Definitions Section 1.9, 2000 ISDA Definitions Section 1.9, and 2021 ISDA Definitions Section 2.1.7)|New York Fed Business Day (as defined in 2006 ISDA Definitions Section 1.9
+NYFD|New York Fed Business Day (as defined in 2006 ISDA Definitions Section 1.9, 2000 ISDA Definitions Section 1.9, and 2021 ISDA Definitions Section 2.1.7)|New York Fed|New York Fed Business Day|NY Fed
 NYSE|New York Stock Exchange Business Day (as defined in 2006 ISDA Definitions Section 1.10, 2000 ISDA Definitions Section 1.10, and 2021 ISDA Definitions Section 2.1.8)|New York Stock Exchange Business Day (as defined in 2006 ISDA Definitions Section 1.10
 NZAU|Auckland, New Zealand|Auckland
 NZWE|Wellington, New Zealand|Wellington
@@ -194,7 +194,7 @@ USD-ICESWAP|Publication dates for ICE Swap rates based on USD-LIBOR rates
 USD-MUNI|Publication dates for the USD-Municipal Swap Index
 USDN|Denver, United States|Denver
 USDT|Detroit, Michigan, United States|Detroit
-USGS|U.S. Government Securities Business Day (as defined in 2006 ISDA Definitions Section 1.11 and 2000 ISDA Definitions Section 1.11)
+USGS|U.S. Government Securities Business Day (as defined in 2006 ISDA Definitions Section 1.11 and 2000 ISDA Definitions Section 1.11)|U.S. Government Securities Business Day|US Government Securities
 USHL|Honolulu, Hawaii, United States|Honolulu
 USHO|Houston, United States|Houston
 USLA|Los Angeles, United States|Los Angeles

@@ -2,7 +2,7 @@
 from decimal import Decimal
 import re
 
-from trustswap.common.normalise import normalise_date, normalise_notional, normalise_rate
+from trustswap.common.normalise import normalise_business_centers, normalise_date, normalise_notional, normalise_rate
 
 DATE_NAMES = {
     "trade_date": r"Trade Date|Transaction Date",
@@ -39,6 +39,8 @@ def scalar(path, raw, *, label=False):
     if name in RATES:
         unit = "decimal" if label and re.fullmatch(r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)", text) else None
         return normalise_rate(text, unit=unit, is_spread=name == "spread")
+    if name == "business_centers":
+        return tuple(normalise_business_centers(text))
     if name == "notional_amount":
         return normalise_notional(text)[0]
     if name == "notional_currency":
@@ -85,6 +87,8 @@ def _evidences(path, value, span):
     except (ValueError, ArithmeticError):
         pass
     name = path.rsplit(".", 1)[-1]
+    if name == "business_centers":
+        return False  # Known calendar names and codes must resolve to the same set.
     if name in PATTERNS:
         # A person's selection may include a surrounding sentence or heading.
         token = (_DATE_TOKEN if name in DATE_NAMES else _RATE_TOKEN if name in RATES

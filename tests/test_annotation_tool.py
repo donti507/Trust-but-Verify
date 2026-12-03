@@ -356,3 +356,30 @@ def test_gold_of_unpaired_basis_swap_has_second_floating_leg(local):
     gold = GoldRecord.model_validate_json(adj.get("/gold.jsonl").data)
     assert gold.trade.floating_leg and gold.trade.floating_leg_2
     assert gold.trade.fixed_leg is None and not gold.adjudicated and gold.annotators == ["a1"]
+
+
+@pytest.mark.parametrize("path", ["fixed_leg.business_centers", "floating_leg.business_centers"])
+@pytest.mark.parametrize("code,quote", [
+    ("NYFD", "New York Fed"), ("NYFD", "New York Fed Business Day"), ("NYFD", "NY Fed"),
+    ("USGS", "U.S. Government Securities Business Day"), ("USGS", "US Government Securities"),
+    ("USNY", "New York City"), ("EUTA", "TARGET2"),
+    ("USGS, NYFD", "NY Fed and US Government Securities"),
+])
+def test_checker_accepts_calendar_code_supported_by_name_span(path, code, quote):
+    text = "📄 Business centers: " + quote + "\n"
+    start = text.index(quote)
+    answer = {"status": "explicit", "value": code, "span": [start, start + len(quote)], "note": ""}
+    assert checker.check(text, {path: answer}) == {}
+    assert labels.typed(path, answer)["value"] == sorted(code.replace(" ", "").split(","))
+
+
+@pytest.mark.parametrize("value,quote,issue", [
+    ("NYFD", "New York", "The selected text does not support this value."),
+    ("NYFD", "unknown calendar", "The selected text does not support this value."),
+    ("NYFD, USGS", "NY Fed", "The selected text does not support this value."),
+    ("unknown calendar", "New York Fed", "The value could not be parsed."),
+])
+def test_checker_keeps_unknown_and_different_calendars_flagged(value, quote, issue):
+    path = "fixed_leg.business_centers"
+    answer = {"status": "explicit", "value": value, "span": [0, len(quote)], "note": ""}
+    assert checker.check(quote, {path: answer}) == {path: [issue]}
