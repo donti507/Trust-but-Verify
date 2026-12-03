@@ -56,3 +56,17 @@ def test_business_center_reference_is_loaded(tmp_path, monkeypatch):
     assert normalise.normalise_business_centers("Example City, Example Country and TEST") == ["TEST"]
     with pytest.raises(ValueError, match="Unknown business center"):
         normalise.normalise_business_centers("New York")
+
+
+@pytest.mark.parametrize("alias,code", [
+    ("New York Fed", "NYFD"), ("New York Fed Business Day", "NYFD"), ("NY Fed", "NYFD"),
+    ("U.S. Government Securities Business Day", "USGS"), ("US Government Securities", "USGS"),
+])
+def test_special_calendar_clean_aliases(alias, code):
+    assert normalise.normalise_business_centers(alias) == [code]
+    assert normalise.normalise_business_centers(alias.swapcase()) == [code]
+
+
+def test_truncated_calendar_description_is_not_an_alias():
+    with pytest.raises(ValueError, match="Unknown business center"):
+        normalise.normalise_business_centers("New York Fed Business Day (as defined in 2006 ISDA Definitions Section 1.9")
