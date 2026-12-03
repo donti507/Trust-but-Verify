@@ -72,3 +72,25 @@ thead { background:var(--tint) }
   .source-panel { position:static }
   .source-panel textarea { height:32vh }
 }
+
+/* Search mirrors the original read-only text; it never replaces its contents. */
+.document-search { margin-bottom:.8rem }
+.document-search-controls { display:flex; flex-wrap:wrap; align-items:center; gap:.35rem }
+.document-search-controls input { flex:1; min-width:8rem }
+.document-search-controls button { margin:0 }
+.document-search-controls output { min-width:3.5rem; color:var(--muted); font-variant-numeric:tabular-nums }
+.document-search-chips { display:flex; flex-wrap:wrap; gap:.25rem; margin:.4rem 0 }
+.document-search-chips button { margin:0; font-size:.8rem }
+.source-text-wrap { position:relative; background:#fafeff; border-radius:.4rem }
+.source-panel .source-text-wrap textarea { position:relative; margin:0; background:transparent; height:calc(100vh - 25rem) }
+.source-panel #source-highlights {
+  position:absolute; top:0; left:0; margin:0; border:1px solid transparent;
+  border-radius:.4rem; overflow:hidden; white-space:pre-wrap; overflow-wrap:break-word;
+  color:transparent; pointer-events:none;
+}
+.source-panel #source-highlights mark { padding:0; font:inherit; color:transparent; background:#fff0a0 }
+.source-panel #source-highlights mark[data-current-match] { background:#ffc36a }
+
+@media(max-width:780px) {
+  .source-panel .source-text-wrap textarea { height:32vh }
+}

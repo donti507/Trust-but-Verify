@@ -1,6 +1,24 @@
 <section class="panel source-panel" aria-labelledby="source-title">
+<div class="document-search" role="search" aria-label="Search document text">
+<label for="source-search">Find in document</label>
+<div class="document-search-controls">
+<input id="source-search" type="search" autocomplete="off" placeholder="Search words or a phrase" aria-controls="source-text">
+<button id="source-search-prev" type="button" class="secondary" aria-label="Previous match" disabled>Prev</button>
+<button id="source-search-next" type="button" class="secondary" aria-label="Next match" disabled>Next</button>
+<output id="source-search-count" role="status" aria-live="polite">0 of 0</output>
+</div>
+<div class="document-search-chips" aria-label="Common field labels">
+{% for term in ('Trade Date', 'Effective Date', 'Termination Date', 'Notional', 'Fixed Rate', 'Spread', 'Business Day', 'Day Count', 'Payer') %}
+<button type="button" class="secondary mini" data-search-query="{{ term }}">{{ term }}</button>
+{% endfor %}
+</div>
+</div>
 <h2 id="source-title">Document text</h2>
 {% if selectable %}<p class="muted">Focus a field, then select its words in the document.</p>{% endif %}
+<div class="source-text-wrap">
+<pre id="source-highlights" aria-hidden="true"></pre>
 <textarea id="source-text" readonly spellcheck="false" aria-labelledby="source-title">{{ source.text }}</textarea>
+</div>
 {% if selectable %}<button id="use-selection" type="button" class="secondary">Use selected text</button>{% endif %}
+<script src="{{ url_for('static', filename='document-search.js') }}" defer></script>
 </section>
