@@ -131,16 +131,35 @@ def normalise_frequency(value: str) -> str:
     return count + period[0]
 
 
+_BUSINESS_CENTER_CODES = files("trustswap.ref").joinpath("business_centers.txt")
+
+
 def normalise_business_centers(value: str) -> list[str]:
-    aliases = {"LONDON": "GBLO", "NEW YORK": "USNY", "TARGET": "EUTA", "TOKYO": "JPTO"}
-    aliases.update({code: code for code in tuple(aliases.values())})
-    parts = re.split(r"\s*(?:,|\band\b)\s*", value.strip(), flags=re.I)
+    """Resolve only published codes and explicit aliases; preserve named calendars."""
+    def canonical(text: str) -> str:
+        return re.sub(r"\s+", "", text).casefold()
+
+    aliases = {}
+    for line in _BUSINESS_CENTER_CODES.read_text(encoding="utf-8").splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        code, *names = line.split("|")
+        for name in (code, *names):
+            aliases[canonical(name)] = code
+    # Keep separators so a full alias such as "New York, New York", or an
+    # official description containing "and", can be matched before splitting.
+    parts = re.split(r"(\s*(?:,|\band\b)\s*)", value.strip(), flags=re.I)
     result = set()
-    for part in parts:
-        key = " ".join(part.upper().split())
-        if key not in aliases:
-            raise ValueError(f"Unknown business center: {part!r}")
-        result.add(aliases[key])
+    start = 0
+    while start < len(parts):
+        for end in range(len(parts), start, -2):
+            key = canonical("".join(parts[start:end]))
+            if key in aliases:
+                result.add(aliases[key])
+                start = end + 1
+                break
+        else:
+            raise ValueError(f"Unknown business center: {parts[start]!r}")
     return sorted(result)
 
 

@@ -1,0 +1,218 @@
+# FpML businessCenterScheme, complete version 9-3 (published 2024-02-15): 210 codes.
+# Scheme: http://www.fpml.org/coding-scheme/business-center-9-3
+# Source: https://raw.githubusercontent.com/finos/common-domain-model/92ff22bd9085fd35a70d3b7430b7ff24ab780dfe/rosetta-source/src/main/resources/codelist/xml/business-center-9-3.xml
+# Source XML SHA-256: 861cb47e6211bc421bafadbde579fc7f703d7a04eaa24bc177da498cb3d0849e
+# Format: CODE|Name (official description)|alias1|alias2
+# Includes publication calendars and the deprecated GUGC entry from this snapshot.
+# City aliases are only included when unambiguous; Guatemala City uses replacement GTGC.
+# Chicago is USCH, never USCHI. No names or codes are inferred at runtime.
+AEAB|Abu Dhabi, Business Day (as defined in 2021 ISDA Definitions Section 2.1.10 (ii))|Abu Dhabi Business Day
+AEAD|Abu Dhabi, Settlement Day (as defined in 2021 ISDA Definitions Section 2.1.10 (i))|Abu Dhabi Settlement Day
+AEDU|Dubai, United Arab Emirates|Dubai
+AMYE|Yerevan, Armenia|Yerevan
+AOLU|Luanda, Angola|Luanda
+ARBA|Buenos Aires, Argentina|Buenos Aires
+ATVI|Vienna, Austria|Vienna
+AUAD|Adelaide, Australia|Adelaide
+AUBR|Brisbane, Australia|Brisbane
+AUCA|Canberra, Australia|Canberra
+AUDA|Darwin, Australia|Darwin
+AUME|Melbourne, Australia|Melbourne
+AUPE|Perth, Australia|Perth
+AUSY|Sydney, Australia|Sydney
+AZBA|Baku, Azerbaijan|Baku
+BBBR|Bridgetown, Barbados|Bridgetown
+BDDH|Dhaka, Bangladesh|Dhaka
+BEBR|Brussels, Belgium|Brussels
+BGSO|Sofia, Bulgaria|Sofia
+BHMA|Manama, Bahrain|Manama
+BMHA|Hamilton, Bermuda|Hamilton
+BNBS|Bandar Seri Begawan, Brunei|Bandar Seri Begawan
+BOLP|La Paz, Bolivia|La Paz
+BRBD|Brazil Business Day.
+BRBR|Brasilia, Brazil.|Brasilia
+BRRJ|Rio de Janeiro, Brazil.|Rio de Janeiro
+BRSP|Sao Paulo, Brazil.|Sao Paulo
+BSNA|Nassau, Bahamas|Nassau
+BWGA|Gaborone, Botswana|Gaborone
+BYMI|Minsk, Belarus|Minsk
+CACL|Calgary, Canada|Calgary
+CAFR|Fredericton, Canada.|Fredericton
+CAMO|Montreal, Canada|Montreal
+CAOT|Ottawa, Canada|Ottawa
+CATO|Toronto, Canada|Toronto
+CAVA|Vancouver, Canada|Vancouver
+CAWI|Winnipeg, Canada|Winnipeg
+CHBA|Basel, Switzerland|Basel
+CHGE|Geneva, Switzerland|Geneva
+CHZU|Zurich, Switzerland|Zurich
+CIAB|Abidjan, Cote d'Ivoire|Abidjan
+CLSA|Santiago, Chile|Santiago
+CMYA|Yaounde, Cameroon|Yaounde
+CNBE|Beijing, China|Beijing
+CNSH|Shanghai, China|Shanghai
+COBO|Bogota, Colombia|Bogota
+CRSJ|San Jose, Costa Rica|San Jose
+CWWI|Willemstad, Curacao|Willemstad
+CYNI|Nicosia, Cyprus|Nicosia
+CZPR|Prague, Czech Republic|Prague
+DECO|Cologne, Germany|Cologne
+DEDU|Dusseldorf, Germany|Dusseldorf
+DEFR|Frankfurt, Germany|Frankfurt
+DEHA|Hannover, Germany|Hannover
+DEHH|Hamburg, Germany|Hamburg
+DELE|Leipzig, Germany|Leipzig
+DEMA|Mainz, Germany|Mainz
+DEMU|Munich, Germany|Munich
+DEST|Stuttgart, Germany|Stuttgart
+DKCO|Copenhagen, Denmark|Copenhagen
+DOSD|Santo Domingo, Dominican Republic|Santo Domingo
+DZAL|Algiers, Algeria|Algiers
+ECGU|Guayaquil, Ecuador|Guayaquil
+EETA|Tallinn, Estonia|Tallinn
+EGCA|Cairo, Egypt|Cairo
+ESAS|ESAS Settlement Day (as defined in 2006 ISDA Definitions Section 7.1 and Supplement Number 15 to the 2000 ISDA Definitions)
+ESBA|Barcelona, Spain|Barcelona
+ESMA|Madrid, Spain|Madrid
+ESSS|San Sebastian, Spain|San Sebastian
+ETAA|Addis Ababa, Ethiopia|Addis Ababa
+EUR-ICESWAP|Publication dates for ICE Swap rates based on EUR-EURIBOR rates
+EUTA|TARGET Settlement Day|TARGET|TARGET2|TARGET2 Settlement Day
+FIHE|Helsinki, Finland|Helsinki
+FRPA|Paris, France|Paris
+GBED|Edinburgh, Scotland|Edinburgh
+GBLO|London, United Kingdom|London
+GBP-ICESWAP|Publication dates for GBP ICE Swap rates
+GETB|Tbilisi, Georgia|Tbilisi
+GGSP|Saint Peter Port, Guernsey|Saint Peter Port
+GHAC|Accra, Ghana|Accra
+GIGI|Gibraltar, Gibraltar|Gibraltar
+GMBA|Banjul, Gambia|Banjul
+GNCO|Conakry, Guinea|Conakry
+GRAT|Athens, Greece|Athens
+GTGC|Guatemala City, Guatemala|Guatemala City
+GUGC|Guatemala City, Guatemala [DEPRECATED, to be removed in 2024. Replaced by GTGC.]
+HKHK|Hong Kong, Hong Kong|Hong Kong
+HNTE|Tegucigalpa, Honduras|Tegucigalpa
+HRZA|Zagreb, Republic of Croatia|Zagreb
+HUBU|Budapest, Hungary|Budapest
+IDJA|Jakarta, Indonesia|Jakarta
+IEDU|Dublin, Ireland|Dublin
+ILJE|Jerusalem, Israel|Jerusalem
+ILS-TELBOR|Publication dates of the ILS-TELBOR index.
+ILTA|Tel Aviv, Israel|Tel Aviv
+INAH|Ahmedabad, India|Ahmedabad
+INBA|Bangalore, India|Bangalore
+INCH|Chennai, India|Chennai
+INHY|Hyderabad, India|Hyderabad
+INKO|Kolkata, India|Kolkata
+INMU|Mumbai, India|Mumbai
+INND|New Delhi, India|New Delhi
+IQBA|Baghdad, Iraq|Baghdad
+IRTE|Teheran, Iran|Teheran
+ISRE|Reykjavik, Iceland|Reykjavik
+ITMI|Milan, Italy|Milan
+ITRO|Rome, Italy|Rome
+ITTU|Turin, Italy|Turin
+JESH|St. Helier, Channel Islands, Jersey|St. Helier
+JMKI|Kingston, Jamaica|Kingston
+JOAM|Amman, Jordan|Amman
+JPTO|Tokyo, Japan|Tokyo
+KENA|Nairobi, Kenya|Nairobi
+KHPP|Phnom Penh, Cambodia|Phnom Penh
+KRSE|Seoul, Republic of Korea|Seoul
+KWKC|Kuwait City, Kuwait|Kuwait City
+KYGE|George Town, Cayman Islands|George Town
+KZAL|Almaty, Kazakhstan|Almaty
+LAVI|Vientiane, Laos|Vientiane
+LBBE|Beirut, Lebanon|Beirut
+LKCO|Colombo, Sri Lanka|Colombo
+LULU|Luxembourg, Luxembourg|Luxembourg
+LVRI|Riga, Latvia|Riga
+MACA|Casablanca, Morocco|Casablanca
+MARA|Rabat, Morocco|Rabat
+MCMO|Monaco, Monaco|Monaco
+MNUB|Ulan Bator, Mongolia|Ulan Bator
+MOMA|Macau, Macao|Macau
+MTVA|Valletta, Malta|Valletta
+MUPL|Port Louis, Mauritius|Port Louis
+MVMA|Male, Maldives|Male
+MWLI|Lilongwe, Malawi|Lilongwe
+MXMC|Mexico City, Mexico|Mexico City
+MYKL|Kuala Lumpur, Malaysia|Kuala Lumpur
+MYLA|Labuan, Malaysia|Labuan
+MZMA|Maputo, Mozambique|Maputo
+NAWI|Windhoek, Namibia|Windhoek
+NGAB|Abuja, Nigeria|Abuja
+NGLA|Lagos, Nigeria|Lagos
+NLAM|Amsterdam, Netherlands|Amsterdam
+NLRO|Rotterdam, Netherlands|Rotterdam
+NOOS|Oslo, Norway|Oslo
+NPKA|Kathmandu, Nepal|Kathmandu
+NYFD|New York Fed Business Day (as defined in 2006 ISDA Definitions Section 1.9, 2000 ISDA Definitions Section 1.9, and 2021 ISDA Definitions Section 2.1.7)|New York Fed Business Day (as defined in 2006 ISDA Definitions Section 1.9
+NYSE|New York Stock Exchange Business Day (as defined in 2006 ISDA Definitions Section 1.10, 2000 ISDA Definitions Section 1.10, and 2021 ISDA Definitions Section 2.1.8)|New York Stock Exchange Business Day (as defined in 2006 ISDA Definitions Section 1.10
+NZAU|Auckland, New Zealand|Auckland
+NZWE|Wellington, New Zealand|Wellington
+OMMU|Muscat, Oman|Muscat
+PAPC|Panama City, Panama|Panama City
+PELI|Lima, Peru|Lima
+PHMA|Manila, Philippines|Manila
+PHMK|Makati, Philippines|Makati
+PKKA|Karachi, Pakistan|Karachi
+PLWA|Warsaw, Poland|Warsaw
+PRSJ|San Juan, Puerto Rico|San Juan
+PTLI|Lisbon, Portugal|Lisbon
+QADO|Doha, Qatar|Doha
+ROBU|Bucharest, Romania|Bucharest
+RSBE|Belgrade, Serbia|Belgrade
+RUMO|Moscow, Russian Federation|Moscow
+SAAB|Abha, Saudi Arabia|Abha
+SAJE|Jeddah, Saudi Arabia|Jeddah
+SARI|Riyadh, Saudi Arabia|Riyadh
+SEST|Stockholm, Sweden|Stockholm
+SGSI|Singapore, Singapore|Singapore
+SILJ|Ljubljana, Slovenia|Ljubljana
+SKBR|Bratislava, Slovakia|Bratislava
+SLFR|Freetown, Sierra Leone|Freetown
+SNDA|Dakar, Senegal|Dakar
+SVSS|San Salvador, El Salvador|San Salvador
+THBA|Bangkok, Thailand|Bangkok
+TNTU|Tunis, Tunisia|Tunis
+TRAN|Ankara, Turkey|Ankara
+TRIS|Istanbul, Turkey|Istanbul
+TTPS|Port of Spain, Trinidad and Tobago|Port of Spain
+TWTA|Taipei, Taiwan|Taipei
+TZDA|Dar es Salaam, Tanzania|Dar es Salaam
+TZDO|Dodoma, Tanzania|Dodoma
+UAKI|Kiev, Ukraine|Kiev
+UGKA|Kampala, Uganda|Kampala
+USBO|Boston, Massachusetts, United States|Boston
+USCH|Chicago, United States|Chicago
+USCR|Charlotte, North Carolina, United States|Charlotte
+USDC|Washington, District of Columbia, United States|Washington
+USD-ICESWAP|Publication dates for ICE Swap rates based on USD-LIBOR rates
+USD-MUNI|Publication dates for the USD-Municipal Swap Index
+USDN|Denver, United States|Denver
+USDT|Detroit, Michigan, United States|Detroit
+USGS|U.S. Government Securities Business Day (as defined in 2006 ISDA Definitions Section 1.11 and 2000 ISDA Definitions Section 1.11)
+USHL|Honolulu, Hawaii, United States|Honolulu
+USHO|Houston, United States|Houston
+USLA|Los Angeles, United States|Los Angeles
+USMB|Mobile, Alabama, United States|Mobile
+USMN|Minneapolis, United States|Minneapolis
+USNY|New York, United States|New York|New York City|NYC|New York, New York
+USPO|Portland, Oregon, United States|Portland
+USSA|Sacramento, California, United States|Sacramento
+USSE|Seattle, United States|Seattle
+USSF|San Francisco, United States|San Francisco
+USWT|Wichita, United States|Wichita
+UYMO|Montevideo, Uruguay|Montevideo
+UZTA|Tashkent, Uzbekistan|Tashkent
+VECA|Caracas, Venezuela|Caracas
+VGRT|Road Town, Virgin Islands (British)|Road Town
+VNHA|Hanoi, Vietnam|Hanoi
+VNHC|Ho Chi Minh (formerly Saigon), Vietnam|Ho Chi Minh (formerly Saigon)
+YEAD|Aden, Yemen|Aden
+ZAJO|Johannesburg, South Africa|Johannesburg
+ZMLU|Lusaka, Zambia|Lusaka
+ZWHA|Harare, Zimbabwe|Harare
