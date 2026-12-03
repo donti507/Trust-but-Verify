@@ -80,6 +80,11 @@ function startEditor(view) {
     field.badge.hidden = !(view.stage === "draft" && view.suggestions[field.path] && !field.confirmed?.checked);
   }
 
+  function clearCheckerIssues(field) {
+    const issues = field.card.querySelector("[data-checker-issues]");
+    if (issues) issues.hidden = true;
+  }
+
   for (const flag of flags) flag.checked = view.form.flags.includes(flag.dataset.flag);
   for (const field of fields) {
     const answer = view.form.fields[field.path] || view.suggestions[field.path];
@@ -90,6 +95,9 @@ function startEditor(view) {
       field.offset = answer.span;
       if (field.confirmed) field.confirmed.checked = Boolean(answer.confirmed);
     }
+    const original = view.original?.fields[field.path];
+    if (original && answer && (original.value !== answer.value || original.status !== answer.status ||
+        JSON.stringify(original.span) !== JSON.stringify(answer.span))) clearCheckerIssues(field);
     if (field.reason) field.reason.value = view.form.reasons[field.path] || "";
     if (field.rechecked) field.rechecked.checked = view.form.reviewed.includes(field.path);
     appearance(field);
@@ -201,6 +209,7 @@ function startEditor(view) {
       const result = await post(view.selection, {path: field.path, span: offset});
       field.offset = offset;
       field.value.value = result.value;
+      clearCheckerIssues(field);
       field.status.value = "explicit";
       if (field.confirmed) field.confirmed.checked = false;
       if (field.rechecked) field.rechecked.checked = false;
@@ -218,6 +227,7 @@ function startEditor(view) {
     field.card.addEventListener("focusin", () => { setActive(field); if (!readOnly) edited(); });
     field.card.addEventListener("click", () => setActive(field));
     field.card.addEventListener("input", event => {
+      if ([field.value, field.status].includes(event.target)) clearCheckerIssues(field);
       if (event.target === field.value && !field.status.value) field.status.value = "explicit";
       if (event.target === field.status && field.status.value !== "explicit") {
         field.offset = null;

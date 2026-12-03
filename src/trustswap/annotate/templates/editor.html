@@ -30,7 +30,7 @@
 <article class="panel field" data-path="{{ path }}" hidden>
 <h3 tabindex="0" data-heading>{{ name }}</h3><span class="tag caution" data-unverified hidden>Unverified</span>
 {% if path in view.checks %}
-<ul class="alert">{% for finding in view.checks[path] %}<li>{{ finding }}</li>{% endfor %}</ul>
+<ul class="alert" data-checker-issues>{% for finding in view.checks[path] %}<li>{{ finding }}</li>{% endfor %}</ul>
 {% endif %}
 <label>Status<select data-status>
 <option value="">Unanswered</option><option value="explicit">Value and source span</option>
