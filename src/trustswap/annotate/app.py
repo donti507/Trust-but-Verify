@@ -7,7 +7,7 @@ import secrets
 import bcrypt
 from flask import Flask, Response, abort, g, jsonify, redirect, render_template, request, session, url_for
 
-from trustswap.annotate import adjudicate, checker, labels, stats, store, transfer, workflow
+from trustswap.annotate import adjudicate, checker, labels, review, stats, store, transfer, workflow
 from trustswap.extract.fields import PATHS
 
 ANNOTATORS = ("A1", "A2")
@@ -186,7 +186,8 @@ def create_app(path="annotation.db", *, secret=None):
         # This object never contains candidates for a blind assignment. Review
         # messages are only created after the first human submission.
         view = {"stage": work["stage"], "revision": work["revision"], "mode": data["mode"], "form": data["form"],
-                "checks": data["checks"], "suggestions": suggestions,
+                "checks": data["checks"], "suggestions": suggestions, "review": review.for_work(source["text"], work),
+                "recovery_key": f"annotation:{g.user['id']}:{doc}:{source['text_hash']}",
                 "original": data["submitted"] if work["stage"] == "review" else None,
                 "paths": {key: labels.paths(key) for key in labels.STRUCTURES},
                 "save": url_for("save", doc=doc), "selection": url_for("selection", doc=doc)}
@@ -216,8 +217,12 @@ def create_app(path="annotation.db", *, secret=None):
         except workflow.RevisionError as error:
             return jsonify(error=str(error)), 409
         except ValueError as error:
-            return jsonify(error=str(error)), 400
-        return jsonify(revision=revision, stage=stage)
+            guidance = review.collect(source["text"], payload.get("form"), stage=current["stage"],
+                                      mode=current["data"]["mode"], original=current["data"].get("submitted"),
+                                      checks=current["data"].get("checks")) if current else {"issues": {}, "checks": {}}
+            return jsonify(error=str(error), review=guidance), 400
+        # Match guidance to this saved snapshot, even if another tab saves next.
+        return jsonify(revision=revision, stage=stage, review=review.for_work(source["text"], {**current, "stage": stage}))
 
     def select_value(source):
         payload = request.get_json(silent=True)

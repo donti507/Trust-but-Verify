@@ -53,9 +53,11 @@ visible text before whitespace normalization.
    an explicitly qualified rate. Review the document characteristics before
    submitting.
 3. From a field heading, **Tab** advances to the next field and **A** marks the
-   current one absent. From a value input, **Enter** submits. The local autosave
-   captures the last field, draft contents and foreground editor time. Return to
-   the queue to resume.
+   current one absent. From a value input, **Enter** saves the current edit; it
+   does not submit the whole document. Use **Submit labels** or **Finalize labels**
+   explicitly when finished. The local autosave captures the last field, draft
+   contents and foreground editor time. Wait for **Saved locally** before leaving.
+   Return to the queue to resume.
 4. A1 may choose rule-based pre-fill when beginning a non-control document. Every
    field still needs human confirmation. Suggestions are marked **Unverified**
    until confirmed. The audit records whether each candidate was accepted or
@@ -94,3 +96,30 @@ Keep the documents and database local and private. Do not upload documents,
 run them through a model, open another annotator’s label file, or commit the
 database, exchanged labels, gold export or any document. The app uses the
 stored document text and local rule-based parsing for this workflow.
+
+## Correcting fields without losing work
+
+The **Fields to review** sidebar lists every current issue under its field name,
+with the affected value or source text when relevant. Click a field or use
+**Previous / Next issue** to work through it. A correction clears stale findings;
+current checks refresh after saving. Original first-submission findings remain
+in the audit and still require an explicit re-check. A changed submitted field
+also needs its reason. Checking a field never silently changes its value.
+
+A2 still receives no pre-fill or source-checker guidance before the first
+submission. Blind controls never run the source checker. The sidebar can explain
+missing statuses, values, evidence spans, notes and required confirmations.
+
+**Unsaved changes**, **Saving changes** and **Saved locally** describe the latest
+edit, not an earlier request. A delayed selected-text response cannot replace a
+newer manual correction. Unsaved form edits are backed up in this browser tab,
+separately for each annotator, document and source hash, and safely recovered on
+reload when the saved form matches their base or pending request. This backup
+contains form edits, not a second copy of the document. It is cleared after an
+acknowledged save or finalization; it is not a replacement for the private SQLite
+database or a backup across closing/clearing browser sessions.
+
+If another tab saved a different draft, the editor stops overwriting it and
+keeps the local corrections. **Download unsaved corrections** saves that local
+form for comparison before reloading. A temporary save failure likewise leaves
+edits in place; **Save now** retries. No annotations are finalized automatically.
