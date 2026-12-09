@@ -3,6 +3,15 @@ from decimal import Decimal
 import re
 
 from trustswap.common.normalise import normalise_business_centers, normalise_date, normalise_notional, normalise_rate
+from trustswap.common import normalise
+
+NORMALISED = {
+    'payment_frequency': normalise.normalise_frequency,
+    'reset_frequency': normalise.normalise_frequency,
+    'day_count_fraction': normalise.normalise_day_count,
+    'business_day_convention': normalise.normalise_business_day_convention,
+    'floating_rate_option': normalise.normalise_floating_rate_option,
+}
 
 DATE_NAMES = {
     "trade_date": r"Trade Date|Transaction Date",
@@ -41,6 +50,8 @@ def scalar(path, raw, *, label=False):
         return normalise_rate(text, unit=unit, is_spread=name == "spread")
     if name == "business_centers":
         return tuple(normalise_business_centers(text))
+    if name in NORMALISED:
+        return NORMALISED[name](text)
     if name == "notional_amount":
         return normalise_notional(text)[0]
     if name == "notional_currency":
@@ -87,8 +98,8 @@ def _evidences(path, value, span):
     except (ValueError, ArithmeticError):
         pass
     name = path.rsplit(".", 1)[-1]
-    if name == "business_centers":
-        return False  # Known calendar names and codes must resolve to the same set.
+    if name == "business_centers" or name in NORMALISED:
+        return False  # Codes and quoted names must normalise to the same value.
     if name in PATTERNS:
         # A person's selection may include a surrounding sentence or heading.
         token = (_DATE_TOKEN if name in DATE_NAMES else _RATE_TOKEN if name in RATES

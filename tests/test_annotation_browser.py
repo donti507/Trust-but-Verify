@@ -58,8 +58,9 @@ def test_editor_selection_keyboard_and_resume(local):
         page.reload()
         playwright.expect(effective.locator("[data-note]")).to_have_value("Still checking the terms")
         playwright.expect(date_card.locator("[data-value]")).to_have_value("2024-01-04")
-        date_card.locator("[data-value]").press("Enter")
-        playwright.expect(page.locator("#editor-error")).to_contain_text("Choose a field status")
+        with page.expect_response(lambda response: response.url.endswith(f"/documents/{doc}/save")):
+            date_card.locator("[data-value]").press("Enter")
+        playwright.expect(page.locator("#editor-error")).to_be_hidden()
         assert not errors
         browser.close()
 

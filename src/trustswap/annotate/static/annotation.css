@@ -94,3 +94,19 @@ thead { background:var(--tint) }
 @media(max-width:780px) {
   .source-panel .source-text-wrap textarea { height:32vh }
 }
+
+.annotation-layout { grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr) minmax(13rem,.55fr) }
+.issue-sidebar { position:sticky; top:1rem; max-height:calc(100vh - 2rem); overflow:auto }
+.issue-sidebar ul { list-style:none; padding:0; margin:.8rem 0 }
+.issue-sidebar li { margin:.4rem 0 }
+.issue-sidebar li button { text-align:left; width:100%; color:var(--ink); background:var(--tint); font-weight:500 }
+.issue-sidebar li button strong,.issue-sidebar li button small { display:block }
+.issue-sidebar li button[aria-current] { outline:2px solid var(--blue) }
+.field-issues { padding-left:1.3rem; color:var(--amber); margin:.4rem 0 }
+.field[data-has-issues] { border-left:3px solid #d59a30 }
+#saved-state[data-pending] { color:var(--amber) }
+@media(max-width:1100px) {
+  .annotation-layout { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) }
+  .annotation-layout .issue-sidebar { grid-column:1 / -1; grid-row:1; position:static; max-height:22rem }
+}
+@media(max-width:780px) { .annotation-layout { grid-template-columns:1fr } }

@@ -6,14 +6,15 @@
 <h1>{{ {'draft': 'Label fields', 'review': 'Re-check submitted labels', 'final': 'Finalized labels'}[view.stage] }}</h1>
 <p>{{ source.id }}{% if view.mode == 'prefill' %} · Pre-fill enabled{% endif %}</p>
 {% if view.stage == 'draft' %}
-<p><kbd>Tab</kbd> next field · <kbd>A</kbd> mark absent from a field header · <kbd>Enter</kbd> submit from a value</p>
+<p><kbd>Tab</kbd> next field · <kbd>A</kbd> mark absent from a field header · <kbd>Enter</kbd> save a field; use Submit labels when finished</p>
 {% if view.mode == 'prefill' %}<p>Confirm each field after checking its source. Pre-filled terms are unverified.</p>{% endif %}
 {% elif view.stage == 'review' %}
-<p>Re-check every flagged field. Add a reason for any change.</p>
+<p>Re-check every flagged field. Add a reason for any change. Enter saves the current field; finalize only when finished.</p>
 {% endif %}
 <p id="editor-error" class="alert" role="alert" hidden></p>
 </section>
-<div class="split">
+<div id="draft-recovery" class="alert" hidden>Your unsaved corrections are kept in this tab. A newer draft exists; download your corrections before reloading. <button id="download-draft" type="button" class="secondary">Download unsaved corrections</button></div>
+<div class="split annotation-layout">
 {% set selectable = view.stage != 'final' %}
 {% include 'source.html' %}
 <form id="editor" class="editor">
@@ -29,9 +30,8 @@
 {% for path, name in fields %}
 <article class="panel field" data-path="{{ path }}" hidden>
 <h3 tabindex="0" data-heading>{{ name }}</h3><span class="tag caution" data-unverified hidden>Unverified</span>
-{% if path in view.checks %}
-<ul class="alert" data-checker-issues>{% for finding in view.checks[path] %}<li>{{ finding }}</li>{% endfor %}</ul>
-{% endif %}
+<ul class="alert" data-checker-issues hidden></ul>
+<ul class="field-issues" data-field-issues hidden></ul>
 <label>Status<select data-status>
 <option value="">Unanswered</option><option value="explicit">Value and source span</option>
 <option value="absent">Absent</option><option value="ambiguous">Ambiguous</option>
@@ -41,7 +41,7 @@
 <label>Note<textarea rows="2" data-note></textarea></label>
 {% if view.mode == 'prefill' %}<label class="inline"><input type="checkbox" data-confirmed> I confirmed this field</label>{% endif %}
 {% if view.stage == 'review' %}
-{% if path in view.checks %}<label class="inline"><input type="checkbox" data-rechecked> I re-checked this field</label>{% endif %}
+<label class="inline" data-recheck-label {{ 'hidden' if path not in view.checks }}><input type="checkbox" data-rechecked> I re-checked this field</label>
 <label>Reason for change<textarea rows="2" data-reason></textarea></label>
 {% endif %}
 </article>
@@ -55,11 +55,20 @@
 </fieldset>
 <footer class="panel sticky">
 <div><progress id="field-progress" max="1" value="0" aria-label="Field progress"></progress><p id="progress-count"></p></div>
+<a href="#issue-sidebar">Review issues</a>
 <span id="saved-state" role="status"></span>
 {% if view.stage != 'final' %}<button id="submit-labels">{{ 'Finalize labels' if view.stage == 'review' else 'Submit labels' }}</button>
 {% else %}<a class="button" href="{{ url_for('queue') }}">Return to queue</a>{% endif %}
 </footer>
 </form>
+<aside id="issue-sidebar" class="panel issue-sidebar" aria-labelledby="issues-title">
+<h2 id="issues-title">Fields to review</h2>
+<p id="issue-count" role="status" aria-live="polite"></p>
+<p id="issue-status" class="muted"></p>
+<div class="actions"><button id="previous-issue" type="button" class="secondary">Previous</button><button id="next-issue" type="button" class="secondary">Next issue</button></div>
+<ul id="issue-list"></ul>
+<button id="save-now" type="button">Save now</button>
+</aside>
 </div>
 <script type="application/json" id="editor-data">{{ view|tojson }}</script>
 {% endblock %}
