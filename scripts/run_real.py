@@ -71,15 +71,15 @@ def select_ids(ids):
 
 
 def agreement(pairs):
-    if len(pairs) != 42:
-        raise ValueError(f"Expected 42 independent annotation pairs, got {len(pairs)}")
+    if len(pairs) != 43:
+        raise ValueError(f"Expected 43 independent annotation pairs, got {len(pairs)}")
     fields = defaultdict(list)
     for left, right in pairs:
         for path in sorted(left.keys() & right.keys()):
             fields[path].append((labels.identity(path, left[path]), labels.identity(path, right[path])))
     if not fields:
         raise ValueError("No paired fields for kappa")
-    lines = ["# Cohen’s kappa", "", "42 double-annotated documents. Shared fields only. "
+    lines = ["# Cohen’s kappa", "", "43 double-annotated documents. Shared fields only. "
              "Joint categories use status and normalized value, ignoring spans.", "",
              "| Field | Pairs | Status κ | Joint κ |", "|---|---:|---:|---:|"]
     for path, values in [("Overall", list(chain.from_iterable(fields.values()))), *sorted(fields.items())]:
