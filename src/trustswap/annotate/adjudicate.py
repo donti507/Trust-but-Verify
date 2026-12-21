@@ -41,8 +41,13 @@ def comparison(db, doc):
         differences[FLAGS] = [left["flags"], right["flags"]]
     active = labels.paths(structure) if structure else [path for path in a if path in b]
     for path in active:
-        if path not in a or path not in b or labels.alternative(a[path], b[path], path):
+        # identity includes both status and the normalized value.
+        if path not in a or path not in b or labels.identity(path, a[path]) != labels.identity(path, b[path]):
             differences[path] = [a.get(path), b.get(path)]
+        elif a[path]["span"] != b[path]["span"]:
+            # Supersede any decision saved under the old span-dispute rule.
+            answers[path] = a[path]
+            decisions[path] = {"answer": a[path], "span_from": "A1"}
     pending = [path for path in differences if path not in answers]
     return {"left": left, "right": right, "a": a, "b": b, "structure": structure,
             "differences": differences, "answers": answers, "decisions": decisions, "pending": pending}

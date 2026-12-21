@@ -266,6 +266,40 @@ def test_control_bypasses_checker_and_prefill_needs_human_confirmation(local, mo
         assert actions[RATE] == "prefill_changed" and actions["trade_date"] == "prefill_accepted"
 
 
+@pytest.mark.parametrize("case", ["one_char", "other_occurrence", "different_value"])
+def test_adjudication_compares_values_independently_of_spans(local, monkeypatch, case):
+    _, path = local
+    with closing(store.connect(path)) as db:
+        doc = db.execute("SELECT doc FROM cohort WHERE overlap=1 LIMIT 1").fetchone()[0]
+        text = workflow.document(db, doc)["text"] + " Fixed Rate: 4 percent"
+        left, right = complete(text), complete(text)
+        start = text.index("4 percent")
+        left["fields"][RATE]["span"] = [start, start + 9]
+        other = right["fields"][RATE]
+        if case == "one_char":
+            other["span"] = [start - 1, start + 9]
+        elif case == "other_occurrence":
+            other["span"] = [text.rindex("4 percent"), len(text)]
+        else:
+            other.update(value="0.05", span=[start, start + 9])
+
+        def finalized(db, document, role):
+            if document == doc:
+                return {"user": role, "data": {"form": left if role == "A1" else right}}
+
+        monkeypatch.setattr(adjudicate, "finalized", finalized)
+        review = adjudicate.comparison(db, doc)
+        if case == "different_value":
+            assert review["pending"] == [RATE]
+            assert not list(adjudicate.gold(db))
+        else:
+            assert review["differences"] == {}
+            assert review["decisions"][RATE]["span_from"] == "A1"
+            gold, = adjudicate.gold(db)
+            assert not gold.adjudicated
+            assert gold.trade.fixed_leg.fixed_rate.span == (start, start + 9)
+
+
 def test_offline_label_exchange_adjudication_and_gold(local, tmp_path, corpus):
     app, path = local
     other_path = tmp_path / "other.db"
