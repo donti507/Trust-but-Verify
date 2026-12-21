@@ -175,7 +175,7 @@ def extract(model, spec, docs):
         print(f"{model} {i}/{len(docs)} {doc}", flush=True)
         text = meta["_text_path"].read_bytes().decode()
         samples = extract_document(doc, text, client, model_id=spec.model_id, cache=raw,
-                                   out_dir=CACHE / "extract" / model, k_samples=5,
+                                   out_dir=CACHE / "extract" / model, k_samples=5, retry_max_tokens=16384,
                                    split=meta["split"], registered_run=True)
         if [s["k"] for s in samples] != list(range(5)):
             raise ValueError(f"{model} {doc} requires K=5")
