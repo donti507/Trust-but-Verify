@@ -22,9 +22,9 @@ def _risk_table(n_docs=40, seed=0):
     return pd.DataFrame(rows)
 
 
-def test_costs_load_with_placeholder_ratios():
+def test_costs_load_with_confirmed_ratios():
     costs = load_costs()
-    assert costs.status == "placeholder"
+    assert costs.status == "confirmed"
     assert costs.c_bar("fixed_rate") == 100 and costs.c_bar("trade_date") == 10 and costs.c_bar("notice_address") == 0.2
     assert costs.r("trade_date") == 1.0 and costs.B > 0
 
@@ -90,7 +90,7 @@ def test_script_writes_report_and_decision_log(tmp_path):
     table.to_parquet(cache / "risk" / "open_weights.parquet", index=False)
     assert D.main(["--model", "open_weights", "--cache", str(cache), "--results", str(results)]) == 0
     report = (results / "decision_open_weights.md").read_text()
-    assert "### adv_test" in report and "Cost sensitivity" in report and "status: placeholder" in report
+    assert "### adv_test" in report and "Cost sensitivity" in report and "status: confirmed" in report
     log = [json.loads(l) for l in (results / "open_weights_full_logistic_lambda1_adv_test" / "decisions.jsonl")
            .read_text().splitlines()]
     assert len(log) == len(table)
