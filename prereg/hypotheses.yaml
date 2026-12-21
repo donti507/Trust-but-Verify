@@ -1,0 +1,21 @@
+# Pre-registered hypotheses (Step 19). Read by scripts/hypotheses.py.
+# Set status to "frozen" only after the OSF registration is submitted, then commit and tag.
+status: frozen
+registered: "2026-12-21"
+osf_url: "https://osf.io/43bna/overview"
+hypotheses:
+  - id: H1
+    wording: "Adding the verifier features (V1-V7) to the base risk model improves prediction of field errors (likelihood-ratio test on synthetic train)."
+    alpha: 0.05
+  - id: H2
+    wording: "At matched automation (50%, 70%, 90%), cost-aware escalation has lower clipped document loss than cost-blind escalation on syn_test and adv_test."
+    alpha: 0.05
+  - id: H3
+    wording: "On the real EDGAR evaluation set, mean automated document loss at the CRC-calibrated threshold is at most alpha."
+    alpha: 0.05
+  - id: H4
+    wording: "Among critical errors accepted at the CRC threshold on adversarial documents, the verifier is silent for more than half."
+    alpha: 0.05
+  - id: H5
+    wording: "Method rankings by cost-weighted AURC agree between synthetic and adversarial test collections (Kendall tau-b > 0)."
+    alpha: 0.05

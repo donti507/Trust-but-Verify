@@ -1,10 +1,9 @@
 # Cost matrix for the decision rule (Step 15).
-# PLACEHOLDER values until the domain-lead cost session: severities from the runbook field
-# table with ratios critical 100, major 10, minor 0.2 and review cost 1.
+# Severities from the runbook field table with ratios critical 100, major 10, minor 0.2 and review cost 1.
 # low / likely / high = cost of ACCEPTING a wrong value; likely is the expected severity c_bar.
 # r = cost of sending the field to a human reviewer. B bounds the loss of one document.
-status: placeholder          # set to "confirmed" after the domain-lead session
-confirmed_by: null
+status: confirmed
+confirmed_by: "domain lead"
 B: 100.0
 severity:
   critical: {low: 50.0, likely: 100.0, high: 200.0}
