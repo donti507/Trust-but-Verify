@@ -37,11 +37,17 @@ def temperature_for(k: int, sampling_temperature: float = 0.7) -> float:
 def extract_document(doc_id: str, text: str, client: Client, *, model_id: str, cache: Cache,
                      out_dir: Path, k_samples: int = 1, sampling_temperature: float = 0.7,
                      prompt_version: str = PROMPT_VERSION, split: str | None = None,
-                     retry_max_tokens: int | None = None) -> list[dict]:
+                     retry_max_tokens: int | None = None, registered_run: bool = False) -> list[dict]:
     """K records for one document. A call cut off by the output limit (finish_reason
     "length", e.g. long model reasoning) is retried once with ``retry_max_tokens``;
     the retry has its own cache key, so the first attempt stays cached too."""
-    if split in BLOCKED_SPLITS:
+    if split == "real_test" and registered_run:
+        import yaml
+
+        registration = Path(__file__).resolve().parents[3] / "prereg/hypotheses.yaml"
+        if yaml.safe_load(registration.read_text(encoding="utf-8")).get("status") != "frozen":
+            raise PermissionError("Registered extraction requires frozen pre-registration")
+    elif split in BLOCKED_SPLITS:
         raise PermissionError(f"{doc_id}: split {split} is locked until pre-registration (Step 19)")
     messages = build_messages(text, prompt_version)
     prompt = json.dumps(messages, ensure_ascii=False)
