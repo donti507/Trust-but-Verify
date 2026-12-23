@@ -76,8 +76,13 @@ class ModelSpec:
 
 def load_models(path: Path = MODELS_CONFIG) -> dict[str, ModelSpec]:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return {key: ModelSpec(key=key, **{k: v for k, v in spec.items() if k != "notes"})
-            for key, spec in data["models"].items()}
+    specs = {key: ModelSpec(key=key, **{k: v for k, v in spec.items() if k != "notes"})
+             for key, spec in data["models"].items()}
+    for key, spec in specs.items():  # serving-host model id override; pinned version unchanged
+        override = os.environ.get(f"{key.upper()}_MODEL_NAME")
+        if override:
+            spec.name = override
+    return specs
 
 
 RETRY_WAITS = (5, 15, 30, 60, 120)  # seconds; overloaded providers (503/429) usually recover
