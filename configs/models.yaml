@@ -9,7 +9,7 @@
 #                   then set OPEN_WEIGHTS_BASE_URL=http://<host>:8000/v1 and OPEN_WEIGHTS_API_KEY=<any>.
 models:
   frontier:
-    name: "DeepSeek-V4.1-Flash"
+    name: "deepseek-ai/DeepSeek-V4.1-Flash-1017"
     version: "deepseek-ai/DeepSeek-V4.1-Flash-1017"
     access_date: "2026-11-24"
     base_url_env: FRONTIER_BASE_URL   # unset -> provider default (OpenAI)
