@@ -62,11 +62,13 @@ def extract_document(doc_id: str, text: str, client: Client, *, model_id: str, c
         fresh = 0 if cached else (completion.input_tokens or 0) + (completion.output_tokens or 0)
         spent_in, spent_out = completion.input_tokens or 0, completion.output_tokens or 0
         retried = False
-        if completion.finish_reason == "length" and retry_max_tokens:
-            retry_key = call_key(model_id, prompt_version, prompt, {**params, "max_tokens": retry_max_tokens})
+        for budget in ((retry_max_tokens, 2 * retry_max_tokens) if retry_max_tokens else ()):
+            if completion.finish_reason != "length":
+                break  # second, doubled budget only when the first retry is cut off too
+            retry_key = call_key(model_id, prompt_version, prompt, {**params, "max_tokens": budget})
             retry_cached = cache.has(retry_key)
-            raw = cache.get_or_compute(retry_key, lambda: client.complete(
-                messages, temperature=temperature, seed=k, max_tokens=retry_max_tokens).to_cache())
+            raw = cache.get_or_compute(retry_key, lambda budget=budget: client.complete(
+                messages, temperature=temperature, seed=k, max_tokens=budget).to_cache())
             completion = Completion.from_cache(raw)
             fresh += 0 if retry_cached else (completion.input_tokens or 0) + (completion.output_tokens or 0)
             spent_in += completion.input_tokens or 0

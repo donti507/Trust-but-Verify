@@ -76,8 +76,16 @@ class ModelSpec:
 
 def load_models(path: Path = MODELS_CONFIG) -> dict[str, ModelSpec]:
     data = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
-    return {key: ModelSpec(key=key, **{k: v for k, v in spec.items() if k != "notes"})
-            for key, spec in data["models"].items()}
+    specs = {key: ModelSpec(key=key, **{k: v for k, v in spec.items() if k != "notes"})
+             for key, spec in data["models"].items()}
+    for key, spec in specs.items():  # serving-host model id override; pinned version unchanged
+        override = os.environ.get(f"{key.upper()}_MODEL_NAME")
+        if override:
+            spec.name = override
+        structured = os.environ.get(f"{key.upper()}_STRUCTURED")
+        if structured:  # host whose constrained decoding skips model reasoning: validate after instead
+            spec.structured = structured
+    return specs
 
 
 RETRY_WAITS = (5, 15, 30, 60, 120)  # seconds; overloaded providers (503/429) usually recover
@@ -147,6 +155,8 @@ class OpenAICompatClient:
             extra["guided_json"] = schema
         elif self.spec.structured == "json_object":
             kwargs["response_format"] = {"type": "json_object"}
+        elif self.spec.structured == "none":
+            pass  # no constrained decoding; the output is still validated against the schema by parse
         else:
             raise ValueError(f"unknown structured mode {self.spec.structured!r}")
         if self.spec.logprobs:
@@ -163,6 +173,15 @@ class OpenAICompatClient:
         content = getattr(choice.logprobs, "content", None) if choice.logprobs else None
         if content:
             tokens = [(t.token, float(t.logprob)) for t in content]
+        text = choice.message.content or ""
+        if tokens and "".join(t for t, _ in tokens) != text:
+            # some hosts return log-probs for reasoning + answer: keep the tokens that spell the answer
+            kept, joined = [], ""
+            for token in reversed(tokens):
+                if len(joined) >= len(text):
+                    break
+                kept.append(token); joined = token[0] + joined
+            tokens = kept[::-1] if joined == text else None
         usage = response.usage
         return Completion(text=choice.message.content or "", tokens=tokens, finish_reason=choice.finish_reason,
                           input_tokens=getattr(usage, "prompt_tokens", None),
