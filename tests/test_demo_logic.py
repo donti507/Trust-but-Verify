@@ -75,3 +75,17 @@ console.log(JSON.stringify({
             assert float(shown.rstrip("%").replace(",", ".")) == pytest.approx(100 * point["accepted"] / point["total"], abs=0.05)
     assert report["rounded"] == "93%"
     assert report["total"]["total"] == sum(len(doc["fields"]) for doc in docs)
+
+
+def test_published_figure_one_cost_rule():
+    demo = Path(__file__).resolve().parents[1] / "demo"
+    data = json.loads((demo / "data/docs.json").read_text())
+    fields = data["docs"][0]["fields"]
+    assert [round(data["registered"] / c, 6) for c in data["costs"].values()] == [0.0955, 0.955, 47.75]
+    for lam, reviews, total, loss in [(9.55, 1, 210, 1), (31, 0, 210, 1), (30.99, 1, 210, 1),
+                                       (4, 1, 210, 1), (3.99, 4, 0, 0)]:
+        accepted = [f for f in fields if f["p"] * f["cost"] <= lam * f["review"]]
+        assert len(fields) - len(accepted) == reviews
+        error_cost = sum(f["cost"] for f in accepted if f["error"])
+        assert error_cost == total
+        assert min(data["budget"], error_cost) / data["budget"] == loss

@@ -2,21 +2,27 @@
 
 Double-click **index.html** in a browser. Keep the two adjacent folders with it.
 No installation, server, credentials or network connection is needed. The
-screenshot shows the opening state. All five confirmations in this copy are
+screenshot shows the opening state. Both confirmations in this copy are
 **illustrative**. No real filings or measured model results are included.
 
 ## Try the four Figure 1 cases
 
-- **Fixed rate** starts at λ = 9.55. The extractor selects the indicative rate.
-  V5 flags a mismatch, and the selector sends the field for review. Move λ
-  above 32 to accept the error and watch document loss reach 1.
-- **Notice address** has a high error probability but costs just 0.2.
-  At the registered threshold it is accepted for every possible probability.
-- **Payment frequency** quotes “each month”. The normaliser rejects it,
-  so it counts as an error against the monthly gold value.
-- **Swapped parties** illustrates the blind spot. Both names appear and the
-  trade remains internally consistent. The checks pass despite the reversal.
-  Lower λ to send both fields for review.
+The four buttons select fields in the same illustrative confirmation. At reset
+(λ̂ = 9.55) one field goes to review. Three accepted errors cost 210 in total,
+so the capped document loss is 1.
+
+- **Fixed rate** is correctly extracted as 3.25%. V5 flags the stated amount
+  of USD 412,500 against the recomputed USD 162,500. The field goes to review
+  below λ = 31 and is accepted at 31.
+- **Notice address** is correct. At reset even the largest possible error
+  probability would be accepted because the field costs only 0.2.
+- **Payment frequency** on the floating leg quotes “each month”. The strict
+  normaliser rejects it. Gold is 1M, so accepting this field adds 10.
+- **Swapped parties** shows a fixed-leg payer and receiver reversal. All
+  seven checks pass. Both errors are accepted at reset, adding 100 each.
+
+At λ = 4 the frequency and both party assignments are accepted on a tie.
+Below 4 all three go to review and the document loss falls to 0.
 
 Use **More examples** to see a prediction without a cited span. **Reset** restores
 the registered threshold. The slider setting carries across cases.

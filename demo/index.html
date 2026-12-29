@@ -29,7 +29,7 @@
 <section class="card confirm">
 <h2><span>1</span>Confirmation</h2>
 <div class="pad">
-<div class="paper"><div class="serif">Interest rate swap</div>
+<div class="paper"><div class="serif" id="docTitle">Figure 1 confirmation</div>
 <div class="paperhead">Synthetic confirmation</div><div id="text"></div></div>
 <div class="row fieldtitle"><b>Extracted fields</b><span id="count"></span></div>
 <div id="fields"></div>
@@ -68,5 +68,6 @@
 <p>The first sample supplies the prediction. Agreement counts the most common normalised value among five samples. Evidence offsets start at zero and exclude the end. Gold is used to measure loss, never to choose the action.</p>
 <p>PASS means a check succeeded. HARD flags a contradiction and SOFT a warning. UNDET means evidence is insufficient. NONE means the rule is silent. The swapped-party example illustrates passing checks across the trade despite an incorrect assignment.</p>
 <p>The registered synthetic threshold is λ̂ = 9.55 at target α = 0.05. The CRC guarantee is marginal over exchangeable documents. It does not certify individual fields, these examples, or arbitrary slider settings.</p>
+<p>On the paper's real SEC filings, almost all HARD verdicts on wrong fields came from the schema check; these illustrative cases show how each check works, not how often it fires.</p>
 </dialog>
 </body></html>
