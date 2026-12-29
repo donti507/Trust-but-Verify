@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trust but Verify · Pipeline explorer</title>
+<link rel="stylesheet" href="assets/style.css">
+<script defer src="assets/docs.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<header><div class="wrap row">
+<svg viewBox="0 0 36 36" width="36" height="36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#74e0ce"/><path d="M9 10h18M18 10v16M9 18l6 6 12-11" stroke="#102d40" stroke-width="2.8" fill="none" stroke-linejoin="round"/></svg>
+<strong>Trust but Verify</strong><span class="subtitle">Pipeline explorer</span>
+<span class="grow"></span><span id="source"></span><button id="info">ⓘ &nbsp;About</button>
+</div></header>
+<main class="wrap">
+<nav class="row" aria-label="Figure 1 presets"><b class="eyebrow">Figure 1</b><div id="presets" class="row"></div>
+<select id="more" aria-label="More confirmations"></select></nav>
+<section id="controls" class="card row">
+<div><label for="slider">Decision threshold</label><div class="large">λ = <output id="lambda"></output></div></div>
+<div class="track grow"><div class="marker">λ̂ 9.55</div>
+<input type="range" id="slider" min="0" max="3000" step="1" aria-label="Decision threshold on a logarithmic scale">
+<div class="ticks"><span>0.1</span><span>1</span><span>10</span><span>100</span></div></div>
+<button id="reset">↺ &nbsp;Reset</button>
+<div class="limits"><div class="eyebrow">Accept if p̂ ≤ λ / c</div><div class="row" id="limits"></div></div>
+</section>
+<div class="grid">
+<section class="card confirm">
+<h2><span>1</span>Confirmation</h2>
+<div class="pad">
+<div class="paper"><div class="serif">Interest rate swap</div>
+<div class="paperhead">Synthetic confirmation</div><div id="text"></div></div>
+<div class="row fieldtitle"><b>Extracted fields</b><span id="count"></span></div>
+<div id="fields"></div>
+</div></section>
+<div class="stack">
+<section class="card"><h2><span>2</span>LLM extraction <small>K = 5</small></h2>
+<div class="pad"><div class="row"><strong id="name"></strong><b id="agreement"></b></div>
+<div id="samples"></div><div id="span"></div></div>
+</section>
+<section class="card grow"><h2><span>3</span>Normaliser &amp; verifiers</h2>
+<div class="pad"><div class="values"><div>Normalised<strong id="value"></strong></div><div>Gold value<strong id="gold"></strong></div><b id="error"></b></div>
+<div id="rejection"></div><div id="rules"></div>
+</div></section>
+</div>
+<div class="stack">
+<section class="card"><h2><span>4</span>Selector &amp; decision</h2>
+<div class="pad"><div class="metrics"><div>Error risk p̂<strong id="risk"></strong></div><div>Cost c<strong id="cost"></strong></div><div>Severity<strong id="severity"></strong></div></div>
+<div class="formula">Accept iff &nbsp; p̂ · c ≤ λ · r &nbsp; <small>(r = 1)</small></div>
+<div class="row caption">Expected cost · p̂ × c<b id="expected"></b></div><div class="bar"><div id="riskBar"></div></div>
+<div class="row caption">Review threshold · λ × r<b id="cut"></b></div><div class="bar"><div id="cutBar"></div></div>
+<div id="outcome" role="status"></div><p id="explain"></p></div>
+</section>
+<section class="card grow loss"><h2>Document loss <small>Γ = 100</small></h2><div class="pad">
+<div class="row"><strong class="large" id="loss"></strong><span id="accepted"></span></div>
+<div class="bar"><div id="lossBar"></div></div>
+<div class="math">L = min{Γ, Σ accepted errors · c} / Γ</div>
+<div id="calc"></div><p>One accepted critical error costs 100 and brings the document to its loss cap of 1.</p>
+</div></section>
+</div>
+</div>
+<footer>Offline · Synthetic confirmations only <span>Choose a field or move λ to explore the decision.</span></footer>
+</main>
+<dialog id="about"><form method="dialog"><button>Close</button></form>
+<h2>About this demonstration</h2>
+<p>All confirmations are synthetic. Alpha Bank and Beta Corp are fictional. Illustrative cases use authored text, samples, verifier examples, probabilities and gold labels. They are teaching examples, not measured performance. Cached cases, when available, use synthetic model records with party aliases.</p>
+<p>The first sample supplies the prediction. Agreement counts the most common normalised value among five samples. Evidence offsets start at zero and exclude the end. Gold is used to measure loss, never to choose the action.</p>
+<p>PASS means a check succeeded. HARD flags a contradiction and SOFT a warning. UNDET means evidence is insufficient. NONE means the rule is silent. The swapped-party example illustrates passing checks across the trade despite an incorrect assignment.</p>
+<p>The registered synthetic threshold is λ̂ = 9.55 at target α = 0.05. The CRC guarantee is marginal over exchangeable documents. It does not certify individual fields, these examples, or arbitrary slider settings.</p>
+</dialog>
+</body></html>
