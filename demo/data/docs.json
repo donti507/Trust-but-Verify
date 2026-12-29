@@ -9,30 +9,48 @@
   "registered": 9.55,
   "alpha": 0.05,
   "k": 5,
-  "docs": [
+  "presets": [
     {
       "title": "Fixed rate",
+      "path": "fixed_leg.fixed_rate"
+    },
+    {
+      "title": "Notice address",
+      "path": "notice_address"
+    },
+    {
+      "title": "Payment frequency",
+      "path": "floating_leg.payment_frequency"
+    },
+    {
+      "title": "Swapped parties",
+      "path": "fixed_leg.payer"
+    }
+  ],
+  "docs": [
+    {
+      "title": "Figure 1 confirmation",
       "focus": "fixed_leg.fixed_rate",
       "source": "Illustrative",
-      "text": "Trade parties\nParty A: Alpha Bank\nParty B: Beta Corp\n\nFixed leg\nPayer: Alpha Bank\nReceiver: Beta Corp\nNotional (USD): 10,000,000\nFixed rate: 4.25%\nPayment frequency: Quarterly\nDay count: 30/360\nFixed amount: USD 106,250\nIndicative rate: 5.25%\n\nNotices\nNotice address: 1 Example Street",
+      "text": "Notional: USD 10,000,000\nFixed Rate: 3.25% per annum\nFixed Amount: USD 412,500\n(semi-annual, 30/360)\nFixed Rate Payer: Party A (Alpha Bank)\nFloating Rate Payer: Party B (Beta Corp)\nFloating Amounts are payable each month.\nNotices to: Attn. Swaps Desk, 1 Example Plaza, New York",
       "fields": [
         {
           "path": "fixed_leg.fixed_rate",
           "name": "Fixed rate (fixed leg)",
           "samples": [
-            "5.25%",
-            "5.25%",
-            "5.25%",
-            "4.25%",
-            "4.25%"
+            "3.25%",
+            "3.25%",
+            "3.25%",
+            "3.25%",
+            "3.25%"
           ],
-          "value": 0.0525,
+          "value": 0.0325,
           "span": [
-            237,
-            242
+            37,
+            42
           ],
           "rejection": null,
-          "agreement": 3,
+          "agreement": 5,
           "checks": [
             {
               "rule": "V1",
@@ -42,7 +60,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -57,7 +75,7 @@
             {
               "rule": "V5",
               "status": "HARD",
-              "reason": "Stated amount does not recompute. USD 106,250 vs 131,250."
+              "reason": "10M x 3.25% x 0.5 = 162,500 != 412,500 stated"
             },
             {
               "rule": "V6",
@@ -70,271 +88,27 @@
               "reason": "No check for this field."
             }
           ],
-          "p": 0.32,
-          "gold": 0.0425,
-          "error": true,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.notional_amount",
-          "name": "Notional amount (fixed leg)",
-          "samples": [
-            "10,000,000",
-            "10,000,000",
-            "10,000,000",
-            "10,000,000",
-            "10,000,000"
-          ],
-          "value": 10000000.0,
-          "span": [
-            118,
-            128
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "HARD",
-              "reason": "Stated amount does not recompute. USD 106,250 vs 131,250."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.012,
-          "gold": 10000000.0,
+          "p": 0.31,
+          "gold": 0.0325,
           "error": false,
           "severity": "critical",
           "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payer",
-          "name": "Payer (fixed leg)",
-          "samples": [
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank"
-          ],
-          "value": "Alpha Bank",
-          "span": [
-            71,
-            81
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "PASS",
-              "reason": "Payer is the other leg’s receiver."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.047,
-          "gold": "Alpha Bank",
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.receiver",
-          "name": "Receiver (fixed leg)",
-          "samples": [
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp"
-          ],
-          "value": "Beta Corp",
-          "span": [
-            92,
-            101
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.036,
-          "gold": "Beta Corp",
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payment_frequency",
-          "name": "Payment frequency (fixed leg)",
-          "samples": [
-            "Quarterly",
-            "Quarterly",
-            "Quarterly",
-            "Quarterly",
-            "Quarterly"
-          ],
-          "value": "3M",
-          "span": [
-            166,
-            175
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.06,
-          "gold": "3M",
-          "error": false,
-          "severity": "major",
-          "cost": 10.0,
           "review": 1.0
         },
         {
           "path": "notice_address",
           "name": "Notice address",
           "samples": [
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street"
+            "Attn. Swaps Desk, 1 Example Plaza, New York",
+            "Attn. Swaps Desk, 1 Example Plaza, New York",
+            "Attn. Swaps Desk, 1 Example Plaza, New York",
+            "Attn. Swaps Desk, 1 Example Plaza, New York",
+            "Attn. Swaps Desk, 1 Example Plaza, New York"
           ],
-          "value": "1 Example Street",
+          "value": "Attn. Swaps Desk, 1 Example Plaza, New York",
           "span": [
-            268,
-            284
+            234,
+            277
           ],
           "rejection": null,
           "agreement": 5,
@@ -346,8 +120,8 @@
             },
             {
               "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
+              "status": "NONE",
+              "reason": "No check for this field."
             },
             {
               "rule": "V3",
@@ -376,638 +150,15 @@
             }
           ],
           "p": 0.08,
-          "gold": "1 Example Street",
+          "gold": "Attn. Swaps Desk, 1 Example Plaza, New York",
           "error": false,
           "severity": "minor",
           "cost": 0.2,
           "review": 1.0
-        }
-      ]
-    },
-    {
-      "title": "Notice address",
-      "focus": "notice_address",
-      "source": "Illustrative",
-      "text": "Trade parties\nParty A: Alpha Bank\nParty B: Beta Corp\n\nFixed leg\nPayer: Alpha Bank\nReceiver: Beta Corp\nNotional (USD): 10,000,000\nFixed rate: 3.50%\nPayment frequency: Quarterly\nDay count: 30/360\n\nNotices\nNotice address: 1 Example Street",
-      "fields": [
-        {
-          "path": "fixed_leg.fixed_rate",
-          "name": "Fixed rate (fixed leg)",
-          "samples": [
-            "3.50%",
-            "3.50%",
-            "3.50%",
-            "3.50%",
-            "3.50%"
-          ],
-          "value": 0.035,
-          "span": [
-            141,
-            146
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "UNDET",
-              "reason": "No fixed amount stated in the text."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.024,
-          "gold": 0.035,
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
         },
         {
-          "path": "fixed_leg.notional_amount",
-          "name": "Notional amount (fixed leg)",
-          "samples": [
-            "10,000,000",
-            "10,000,000",
-            "10,000,000",
-            "10,000,000",
-            "10,000,000"
-          ],
-          "value": 10000000.0,
-          "span": [
-            118,
-            128
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "UNDET",
-              "reason": "No fixed amount stated in the text."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.012,
-          "gold": 10000000.0,
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payer",
-          "name": "Payer (fixed leg)",
-          "samples": [
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank"
-          ],
-          "value": "Alpha Bank",
-          "span": [
-            71,
-            81
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "PASS",
-              "reason": "Payer is the other leg’s receiver."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.047,
-          "gold": "Alpha Bank",
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.receiver",
-          "name": "Receiver (fixed leg)",
-          "samples": [
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp"
-          ],
-          "value": "Beta Corp",
-          "span": [
-            92,
-            101
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.036,
-          "gold": "Beta Corp",
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payment_frequency",
-          "name": "Payment frequency (fixed leg)",
-          "samples": [
-            "Quarterly",
-            "Quarterly",
-            "Quarterly",
-            "Quarterly",
-            "Quarterly"
-          ],
-          "value": "3M",
-          "span": [
-            166,
-            175
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.06,
-          "gold": "3M",
-          "error": false,
-          "severity": "major",
-          "cost": 10.0,
-          "review": 1.0
-        },
-        {
-          "path": "notice_address",
-          "name": "Notice address",
-          "samples": [
-            "1 Example St.",
-            "1 Example St.",
-            "1 Example St.",
-            "1 Example St.",
-            "1 Example Street"
-          ],
-          "value": "1 Example St.",
-          "span": null,
-          "rejection": null,
-          "agreement": 4,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "UNDET",
-              "reason": "No evidence span cited."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.99,
-          "gold": "1 Example Street",
-          "error": true,
-          "severity": "minor",
-          "cost": 0.2,
-          "review": 1.0
-        }
-      ]
-    },
-    {
-      "title": "Payment frequency",
-      "focus": "fixed_leg.payment_frequency",
-      "source": "Illustrative",
-      "text": "Trade parties\nParty A: Alpha Bank\nParty B: Beta Corp\n\nFixed leg\nPayer: Alpha Bank\nReceiver: Beta Corp\nNotional (USD): 10,000,000\nFixed rate: 4.00%\nPayment frequency: each month\nDay count: 30/360\n\nNotices\nNotice address: 1 Example Street",
-      "fields": [
-        {
-          "path": "fixed_leg.fixed_rate",
-          "name": "Fixed rate (fixed leg)",
-          "samples": [
-            "4.00%",
-            "4.00%",
-            "4.00%",
-            "4.00%",
-            "4.00%"
-          ],
-          "value": 0.04,
-          "span": [
-            141,
-            146
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "UNDET",
-              "reason": "No fixed amount stated in the text."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.024,
-          "gold": 0.04,
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.notional_amount",
-          "name": "Notional amount (fixed leg)",
-          "samples": [
-            "10,000,000",
-            "10,000,000",
-            "10,000,000",
-            "10,000,000",
-            "10,000,000"
-          ],
-          "value": 10000000.0,
-          "span": [
-            118,
-            128
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "UNDET",
-              "reason": "No fixed amount stated in the text."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.012,
-          "gold": 10000000.0,
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payer",
-          "name": "Payer (fixed leg)",
-          "samples": [
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank"
-          ],
-          "value": "Alpha Bank",
-          "span": [
-            71,
-            81
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "PASS",
-              "reason": "Payer is the other leg’s receiver."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.047,
-          "gold": "Alpha Bank",
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.receiver",
-          "name": "Receiver (fixed leg)",
-          "samples": [
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp"
-          ],
-          "value": "Beta Corp",
-          "span": [
-            92,
-            101
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.036,
-          "gold": "Beta Corp",
-          "error": false,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payment_frequency",
-          "name": "Payment frequency (fixed leg)",
+          "path": "floating_leg.payment_frequency",
+          "name": "Payment frequency (floating leg)",
           "samples": [
             "each month",
             "each month",
@@ -1017,8 +168,8 @@
           ],
           "value": null,
           "span": [
-            166,
-            176
+            210,
+            220
           ],
           "rejection": "Unsupported frequency: 'each month'",
           "agreement": 5,
@@ -1026,12 +177,12 @@
             {
               "rule": "V1",
               "status": "HARD",
-              "reason": "Required term missing or invalid."
+              "reason": "not a CDM period form"
             },
             {
               "rule": "V2",
-              "status": "UNDET",
-              "reason": "No value to ground."
+              "status": "PASS",
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -1059,7 +210,7 @@
               "reason": "No check for this field."
             }
           ],
-          "p": 0.98,
+          "p": 0.4,
           "gold": "1M",
           "error": true,
           "severity": "major",
@@ -1067,19 +218,19 @@
           "review": 1.0
         },
         {
-          "path": "notice_address",
-          "name": "Notice address",
+          "path": "fixed_leg.payer",
+          "name": "Payer (fixed leg)",
           "samples": [
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street"
+            "Party B",
+            "Party B",
+            "Party B",
+            "Party B",
+            "Party B"
           ],
-          "value": "1 Example Street",
+          "value": "Party B",
           "span": [
-            220,
-            236
+            161,
+            168
           ],
           "rejection": null,
           "agreement": 5,
@@ -1087,68 +238,60 @@
             {
               "rule": "V1",
               "status": "PASS",
-              "reason": "Valid field type and format."
+              "reason": "Both parties are present."
             },
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "The cited alias appears in the text."
             },
             {
               "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Dates remain in order."
             },
             {
               "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Schedule is unchanged."
             },
             {
               "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Party assignment leaves amounts unchanged."
             },
             {
               "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Both legs still mirror each other."
             },
             {
               "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Market conventions are unchanged."
             }
           ],
-          "p": 0.08,
-          "gold": "1 Example Street",
-          "error": false,
-          "severity": "minor",
-          "cost": 0.2,
+          "p": 0.04,
+          "gold": "Party A",
+          "error": true,
+          "severity": "critical",
+          "cost": 100.0,
           "review": 1.0
-        }
-      ]
-    },
-    {
-      "title": "Swapped parties",
-      "focus": "fixed_leg.payer",
-      "source": "Illustrative",
-      "text": "Trade parties\nParty A: Alpha Bank\nParty B: Beta Corp\n\nFixed leg\nPayer: Alpha Bank\nReceiver: Beta Corp\nNotional (USD): 10,000,000\nFixed rate: 3.75%\nPayment frequency: Quarterly\nDay count: 30/360\n\nNotices\nNotice address: 1 Example Street",
-      "fields": [
+        },
         {
-          "path": "fixed_leg.fixed_rate",
-          "name": "Fixed rate (fixed leg)",
+          "path": "fixed_leg.receiver",
+          "name": "Receiver (fixed leg)",
           "samples": [
-            "3.75%",
-            "3.75%",
-            "3.75%",
-            "3.75%",
-            "3.75%"
+            "Party A",
+            "Party A",
+            "Party A",
+            "Party A",
+            "Party A"
           ],
-          "value": 0.0375,
+          "value": "Party A",
           "span": [
-            141,
-            146
+            119,
+            126
           ],
           "rejection": null,
           "agreement": 5,
@@ -1156,42 +299,42 @@
             {
               "rule": "V1",
               "status": "PASS",
-              "reason": "Valid field type and format."
+              "reason": "Both parties are present."
             },
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "The cited alias appears in the text."
             },
             {
               "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Dates remain in order."
             },
             {
               "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Schedule is unchanged."
             },
             {
               "rule": "V5",
-              "status": "UNDET",
-              "reason": "No fixed amount stated in the text."
+              "status": "PASS",
+              "reason": "Party assignment leaves amounts unchanged."
             },
             {
               "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Both legs still mirror each other."
             },
             {
               "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
+              "status": "PASS",
+              "reason": "Market conventions are unchanged."
             }
           ],
-          "p": 0.024,
-          "gold": 0.0375,
-          "error": false,
+          "p": 0.04,
+          "gold": "Party B",
+          "error": true,
           "severity": "critical",
           "cost": 100.0,
           "review": 1.0
@@ -1208,8 +351,8 @@
           ],
           "value": 10000000.0,
           "span": [
-            118,
-            128
+            14,
+            24
           ],
           "rejection": null,
           "agreement": 5,
@@ -1222,7 +365,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -1236,8 +379,8 @@
             },
             {
               "rule": "V5",
-              "status": "UNDET",
-              "reason": "No fixed amount stated in the text."
+              "status": "NONE",
+              "reason": "No check for this field."
             },
             {
               "rule": "V6",
@@ -1255,250 +398,6 @@
           "error": false,
           "severity": "critical",
           "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payer",
-          "name": "Payer (fixed leg)",
-          "samples": [
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp",
-            "Beta Corp"
-          ],
-          "value": "Beta Corp",
-          "span": [
-            92,
-            101
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Both parties are present."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Both names occur in the text."
-            },
-            {
-              "rule": "V3",
-              "status": "PASS",
-              "reason": "Dates remain in order."
-            },
-            {
-              "rule": "V4",
-              "status": "PASS",
-              "reason": "Schedule is unchanged."
-            },
-            {
-              "rule": "V5",
-              "status": "PASS",
-              "reason": "Amounts are unchanged."
-            },
-            {
-              "rule": "V6",
-              "status": "PASS",
-              "reason": "Both legs still mirror each other."
-            },
-            {
-              "rule": "V7",
-              "status": "PASS",
-              "reason": "Market conventions are unchanged."
-            }
-          ],
-          "p": 0.047,
-          "gold": "Alpha Bank",
-          "error": true,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.receiver",
-          "name": "Receiver (fixed leg)",
-          "samples": [
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank",
-            "Alpha Bank"
-          ],
-          "value": "Alpha Bank",
-          "span": [
-            71,
-            81
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Both parties are present."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Both names occur in the text."
-            },
-            {
-              "rule": "V3",
-              "status": "PASS",
-              "reason": "Dates remain in order."
-            },
-            {
-              "rule": "V4",
-              "status": "PASS",
-              "reason": "Schedule is unchanged."
-            },
-            {
-              "rule": "V5",
-              "status": "PASS",
-              "reason": "Amounts are unchanged."
-            },
-            {
-              "rule": "V6",
-              "status": "PASS",
-              "reason": "Both legs still mirror each other."
-            },
-            {
-              "rule": "V7",
-              "status": "PASS",
-              "reason": "Market conventions are unchanged."
-            }
-          ],
-          "p": 0.036,
-          "gold": "Beta Corp",
-          "error": true,
-          "severity": "critical",
-          "cost": 100.0,
-          "review": 1.0
-        },
-        {
-          "path": "fixed_leg.payment_frequency",
-          "name": "Payment frequency (fixed leg)",
-          "samples": [
-            "Quarterly",
-            "Quarterly",
-            "Quarterly",
-            "Quarterly",
-            "Quarterly"
-          ],
-          "value": "3M",
-          "span": [
-            166,
-            175
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.06,
-          "gold": "3M",
-          "error": false,
-          "severity": "major",
-          "cost": 10.0,
-          "review": 1.0
-        },
-        {
-          "path": "notice_address",
-          "name": "Notice address",
-          "samples": [
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street",
-            "1 Example Street"
-          ],
-          "value": "1 Example Street",
-          "span": [
-            219,
-            235
-          ],
-          "rejection": null,
-          "agreement": 5,
-          "checks": [
-            {
-              "rule": "V1",
-              "status": "PASS",
-              "reason": "Valid field type and format."
-            },
-            {
-              "rule": "V2",
-              "status": "PASS",
-              "reason": "Value matches the cited text."
-            },
-            {
-              "rule": "V3",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V4",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V5",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V6",
-              "status": "NONE",
-              "reason": "No check for this field."
-            },
-            {
-              "rule": "V7",
-              "status": "NONE",
-              "reason": "No check for this field."
-            }
-          ],
-          "p": 0.08,
-          "gold": "1 Example Street",
-          "error": false,
-          "severity": "minor",
-          "cost": 0.2,
           "review": 1.0
         }
       ]
@@ -1535,7 +434,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -1654,7 +553,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -1715,7 +614,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -1776,7 +675,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",
@@ -1837,7 +736,7 @@
             {
               "rule": "V2",
               "status": "PASS",
-              "reason": "Value matches the cited text."
+              "reason": "Quoted text found."
             },
             {
               "rule": "V3",

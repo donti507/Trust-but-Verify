@@ -19,30 +19,29 @@ const icons = [
   "M3 5h18v16H3z M3 10h18 M8 2v6 M16 2v6 M7 15h4 M13 15h4",
   "M3 7h17l-4-4 M21 17H4l4 4"
 ];
-DATA.docs.forEach((d, i) => {
-  if (i < 4) {
-    const b = node("button", d.title);
-    const icon = document.createElementNS(document.querySelector("svg").namespaceURI, "svg");
-    icon.setAttribute("viewBox", "0 0 24 24");
-    icon.setAttribute("aria-hidden", "true");
-    const path = document.createElementNS(icon.namespaceURI, "path");
-    path.setAttribute("d", icons[i]);
-    icon.append(path);
-    b.prepend(icon);
-    b.onclick = () => choose(i);
-    el("presets").append(b);
-  } else el("more").add(new Option(d.title, i));
+DATA.presets.forEach((d, i) => {
+  const b = node("button", d.title);
+  const icon = document.createElementNS(document.querySelector("svg").namespaceURI, "svg");
+  icon.setAttribute("viewBox", "0 0 24 24");
+  icon.setAttribute("aria-hidden", "true");
+  const path = document.createElementNS(icon.namespaceURI, "path");
+  path.setAttribute("d", icons[i]);
+  icon.append(path);
+  b.prepend(icon);
+  b.onclick = () => choose(0, d.path);
+  el("presets").append(b);
 });
+DATA.docs.slice(1).forEach((d, i) => el("more").add(new Option(d.title, i + 1)));
 el("more").add(new Option("More examples", ""), 0);
 el("more").options[0].disabled = true;
 el("more").onchange = e => choose(Number(e.target.value));
 el("info").onclick = () => el("about").showModal();
 
-function choose(i) {
+function choose(i, focus) {
   doc = DATA.docs[i];
   put("source", doc.source === "Illustrative" ? "Synthetic · Illustrative" : "Cached synthetic");
-  [...el("presets").children].forEach((b, j) => b.setAttribute("aria-pressed", i === j));
-  el("more").value = i < 4 ? "" : i;
+  put("docTitle", doc.title);
+  el("more").value = i === 0 ? "" : i;
   replace(el("fields"), ...doc.fields.map(f => {
     const b = node("button", doc.source === "Illustrative" ? f.name.split(" (")[0] : f.name);
     b.append(node("span", ""));
@@ -50,7 +49,7 @@ function choose(i) {
     return b;
   }));
   el("fields").scrollTop = 0;
-  selectField(doc.fields.find(f => f.path === doc.focus));
+  selectField(doc.fields.find(f => f.path === (focus || doc.focus)));
 }
 
 function showText() {
@@ -67,22 +66,7 @@ function showText() {
     } else parent.append(content);
     offset += chars.length;
   }
-  if (doc.source !== "Illustrative") segment(paper, doc.text);
-  else for (const line of doc.text.split("\n")) {
-    if (line.includes(": ")) {
-      const row = node("div", "", "term");
-      const [key, val] = line.split(": ");
-      const value = node("span", "");
-      row.append(node("span", key), value);
-      offset += key.length + 2;
-      segment(value, val);
-      paper.append(row);
-    } else if (line) {
-      paper.append(node("h3", line));
-      offset += line.length;
-    }
-    offset++;
-  }
+  segment(paper, doc.text);
   const highlight = paper.querySelector("mark");
   paper.scrollTop = highlight ? paper.scrollTop + highlight.getBoundingClientRect().top -
     paper.getBoundingClientRect().top - paper.clientHeight / 2 : 0;
@@ -90,6 +74,9 @@ function showText() {
 
 function selectField(f) {
   field = f;
+  [...el("presets").children].forEach((b, i) => b.setAttribute("aria-pressed",
+    doc === DATA.docs[0] && (DATA.presets[i].path === f.path ||
+    (DATA.presets[i].path === "fixed_leg.payer" && f.path === "fixed_leg.receiver"))));
   showText();
   put("name", f.name);
   put("agreement", f.agreement + " / " + DATA.k + " agree");
@@ -115,7 +102,7 @@ function selectField(f) {
 
 function refresh() {
   const n = Number(el("slider").value);
-  lambda = n === 1980 ? DATA.registered : Number((10 ** (n / 1000 - 1)).toPrecision(4));
+  lambda = ({1602: 4, 1980: DATA.registered, 2491: 31})[n] || Number((10 ** (n / 1000 - 1)).toPrecision(4));
   put("lambda", lambda);
   el("slider").setAttribute("aria-valuetext", lambda.toString());
   replace(el("limits"), ...Object.entries(DATA.costs).map(([key, cost]) => {
@@ -143,7 +130,7 @@ function refresh() {
   let note = ok ? "Expected error cost is within the review threshold." : "Expected error cost exceeds the review threshold.";
   if (field.cost <= limit) note = "Even at p̂ = 1, this field costs at most " + field.cost + ". Any probability is accepted here.";
   if (field.rejection) note = "The rejected value counts as an error. The selector still applies the cost rule.";
-  if (field.path.endsWith("payer") && field.error && doc.focus.endsWith("payer"))
+  if (["fixed_leg.payer", "fixed_leg.receiver"].includes(field.path) && field.error && doc === DATA.docs[0])
     note = "Blind spot: swapping both parties preserves consistency. The checks pass despite the error.";
   if (field.path.endsWith("fixed_rate") && field.checks[4].status === "HARD")
     note = "V5 flags the amount mismatch. The selector uses expected cost to decide whether to escalate.";

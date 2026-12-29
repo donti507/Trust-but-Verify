@@ -19,9 +19,9 @@ def test_illustrations_and_offline_copy(tmp_path):
     data = json.loads(raw)
     assert data["registered"] / data["costs"]["critical"] == 0.0955
     assert round(data["registered"] / data["costs"]["major"], 5) == 0.955
-    assert len(data["docs"]) == 5
-    for i, doc in enumerate(data["docs"]):
-        assert doc["source"] == "Illustrative" and demo.matches(doc, i)
+    assert len(data["docs"]) == 2
+    for doc in data["docs"]:
+        assert doc["source"] == "Illustrative"
         for f in doc["fields"]:
             assert len(f["samples"]) == 5 and len(f["checks"]) == 7
             if f["span"]:
@@ -49,7 +49,7 @@ def test_cached_synthetic_only_with_alias_offsets(tmp_path):
     write(cache / "verify/open_weights/fixture.json",
           dict(doc_id="fixture", rules={"V5": {demo.RATE: {"verdict": "HARD", "detail": "Mismatch"}}}))
     demo.export(tmp_path)
-    doc = json.loads((tmp_path / "demo/data/docs.json").read_text())["docs"][0]
+    doc = json.loads((tmp_path / "demo/data/docs.json").read_text())["docs"][2]
     assert doc["source"] == "Cached synthetic"
     field, = doc["fields"]
     assert field["p"] == .4 and field["agreement"] == 4 and field["gold"] == "0.0425"
@@ -58,3 +58,20 @@ def test_cached_synthetic_only_with_alias_offsets(tmp_path):
     assert field["checks"][4]["reason"] == "Mismatch"
     write(path, *records[:4])
     assert not list(demo.cached(tmp_path, "open_weights"))
+
+
+def test_paper_presets_share_one_illustrative_confirmation():
+    doc = demo.illustrative(True)
+    fields = {f["path"]: f for f in doc["fields"]}
+    expected = [(demo.RATE, .31, 100, False), (demo.ADDRESS, .08, .2, False),
+                ("floating_leg.payment_frequency", .40, 10, True),
+                (demo.PAYER, .04, 100, True), (demo.RECEIVER, .04, 100, True)]
+    assert doc["title"] == "Figure 1 confirmation"
+    for path, p, cost, error in expected:
+        field = fields[path]
+        assert (field["p"], field["cost"], field["error"], field["agreement"]) == (p, cost, error, 5)
+    assert [c["status"] for c in fields[demo.FREQ]["checks"]] == ["HARD", "PASS"] + ["NONE"] * 5
+    assert [c["status"] for c in fields[demo.RATE]["checks"]] == ["PASS", "PASS", "NONE", "NONE", "HARD", "NONE", "NONE"]
+    assert fields[demo.RATE]["checks"][4]["reason"] == "10M x 3.25% x 0.5 = 162,500 != 412,500 stated"
+    for path in (demo.PAYER, demo.RECEIVER):
+        assert all(c["status"] == "PASS" for c in fields[path]["checks"])
