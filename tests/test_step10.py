@@ -207,7 +207,8 @@ class _Resp:
         message, finish_reason = _Msg(), "stop"
 
         class logprobs:  # noqa: N801
-            content = [type("T", (), {"token": "{", "logprob": -0.1})()]
+            content = [type("T", (), {"token": token, "logprob": -0.1})()
+                       for token in ("{", '"structure": "fixed_float"', "}")]
     choices = [_Choice()]
     usage = type("U", (), {"prompt_tokens": 10, "completion_tokens": 3})()
 
@@ -248,7 +249,24 @@ def test_openai_compatible_client_requests_structured_output(monkeypatch, struct
         assert call["response_format"]["json_schema"]["strict"] is True
     else:
         assert call["extra_body"]["guided_json"] == output_schema()
-    assert completion.tokens == [("{", -0.1)] and completion.input_tokens == 10
+    assert completion.tokens == [("{", -0.1), ('"structure": "fixed_float"', -0.1), ("}", -0.1)]
+    assert completion.input_tokens == 10
+
+
+@pytest.mark.parametrize("reasoning_prefix", [True, False], ids=["aligned-answer-suffix", "partial-answer"])
+def test_client_aligns_logprobs_to_returned_answer(monkeypatch, reasoning_prefix):
+    from types import SimpleNamespace
+
+    reply = _Resp()
+    answer = reply.choices[0].message.content
+    pieces = ["reasoning", answer] if reasoning_prefix else ["{"]
+    monkeypatch.setattr(reply.choices[0].logprobs, "content",
+                        [SimpleNamespace(token=s, logprob=-0.2) for s in pieces])
+    client = C.OpenAICompatClient(C.load_models()["frontier"])
+    monkeypatch.setattr(client, "_create", lambda kwargs: reply)
+    completion = client.complete([], temperature=0.0, seed=0)
+    assert completion.text == answer
+    assert completion.tokens == ([(answer, -0.2)] if reasoning_prefix else None)
 
 
 def test_client_needs_key_from_environment(monkeypatch):

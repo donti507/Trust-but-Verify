@@ -22,15 +22,16 @@ def test_exact_exclusions_and_size():
             runner.select_ids(invalid)
 
 
-def test_kappa_uses_identity_and_all_42_pairs():
+def test_kappa_uses_identity_and_all_43_pairs():
     def label(value, offset):
         return {"fixed_leg.fixed_rate": {"status": "explicit", "value": value, "span": [offset, offset + 1]}}
 
     pairs = [(label("0.04", 0), label("0.040", 8)), (label("0.05", 1), label("0.05", 9))] * 21
-    assert "| Overall | 42 | undefined | 1.000000 |" in runner.agreement(pairs)
+    pairs.append(pairs[0])
+    assert "| Overall | 43 | undefined | 1.000000 |" in runner.agreement(pairs)
     pairs[0] = (label("0.04", 0), label("0.05", 0))
     assert "1.000000" not in runner.agreement(pairs)
-    with pytest.raises(ValueError, match="42"):
+    with pytest.raises(ValueError, match="43"):
         runner.agreement(pairs[:-1])
 
 
@@ -87,14 +88,15 @@ def test_prepare_uses_retained_overlap_and_exact_source(tmp_path, monkeypatch):
     with closing(store.connect(db_path)) as db, db:
         db.executemany("INSERT INTO users VALUES (?,?,?)", [("a", "A1", b""), ("b", "A2", b"")])
         for i, doc in enumerate(ids):
+            overlap = doc == ids[0] or doc in ids[2:45]
             text = f"Trade fixture {i}"
             digest = runner.sha256_bytes(text.encode())
             rows.append(json.dumps(dict(doc_id=doc, collection="real", sha256=digest, text_sha256=digest,
                                         trade={"fixed_leg": {}, "floating_leg": {}},
-                                        annotators=["a", "b"] if i < 44 else ["a"], adjudicated=False)))
+                                        annotators=["a", "b"] if overlap else ["a"], adjudicated=False)))
             db.execute("INSERT INTO documents VALUES (?,?,?,NULL,?,'[]')", (doc, digest, digest, text))
-            db.execute("INSERT INTO cohort VALUES (?,?,0)", (doc, int(i < 44)))
-            if i < 44:
+            db.execute("INSERT INTO cohort VALUES (?,?,0)", (doc, int(overlap)))
+            if overlap:
                 fields = {"trade_date": {"status": "absent"}}
                 for user in ("a", "b"):
                     db.execute("INSERT INTO work VALUES (?,?,'final',1,?)",
@@ -103,7 +105,7 @@ def test_prepare_uses_retained_overlap_and_exact_source(tmp_path, monkeypatch):
     docs, gold, report = runner.prepare()
     assert docs.keys() == gold.keys() == load_gold(runner.DATA / "gold.jsonl").keys() == set(ids[2:])
     assert {d["split"] for d in docs.values()} == {"real_test"}
-    assert "| trade_date | 42 |" in report
+    assert "| trade_date | 43 |" in report
     with closing(store.connect(db_path)) as db, db:
         db.execute("UPDATE documents SET text='changed' WHERE id='d0'")
     with pytest.raises(ValueError, match="source mismatch"):
